@@ -1,5 +1,5 @@
 """
-Local pipeline runner for testing.
+Local pipeline runner with interactive character confirmation.
 
 Usage:
     python playground/test_pipeline.py <image_path> [message]
@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from workflows.pipeline import run_pipeline
+from workflows.pipeline import analyze_image, confirm_character, generate_from_profile
 
 
 def main():
@@ -30,7 +30,29 @@ def main():
     print(f"User message: {user_message or '(none)'}")
     print("-" * 50)
 
-    result = run_pipeline(image_path, user_message)
+    print("\n[Phase 1] Analyzing image...")
+    profile = analyze_image(image_path)
+
+    print("\n=== Character Candidates ===")
+    for i, c in enumerate(profile.possible_characters):
+        print(f"  {i + 1}. {c.name} ({c.confidence:.2f})")
+
+    print("\nOptions:")
+    print("  Enter number to confirm, type a name to override, or press Enter to skip")
+    choice = input("> ").strip()
+
+    if choice == "":
+        confirmed = ""
+    elif choice.isdigit() and 1 <= int(choice) <= len(profile.possible_characters):
+        confirmed = profile.possible_characters[int(choice) - 1].name
+    else:
+        confirmed = choice
+
+    profile = confirm_character(profile, confirmed)
+    print(f"\nConfirmed character: {profile.confirmed_character or '(generic mode)'}")
+
+    print("\n[Phase 2] Generating image...")
+    result = generate_from_profile(profile, image_path, user_message)
 
     print("\n=== Aesthetic Profile ===")
     print(json.dumps(result["aesthetic_profile"], ensure_ascii=False, indent=2))
