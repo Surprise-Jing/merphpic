@@ -4,12 +4,19 @@ from pathlib import Path
 
 from fastapi import APIRouter, File, Form, UploadFile, HTTPException
 
-from workflows.pipeline import analyze_image, confirm_character, generate_from_profile, run_pipeline
+from schemas.aesthetic import AestheticProfile
+from schemas.prompt import Concept
+from workflows.pipeline import analyze_image, confirm_character
 from agents.vibe_agent import VibeAgent
+from agents.prompt_agent import PromptAgent
+from agents.generate_agent import GenerateAgent
 
 router = APIRouter()
 
 UPLOAD_DIR = "outputs/uploads"
+
+_profile_cache: dict[str, AestheticProfile] = {}
+_concepts_cache: dict[str, list[Concept]] = {}
 
 
 async def _save_upload(image: UploadFile) -> tuple[str, str]:
@@ -31,6 +38,7 @@ async def analyze_merch(
 ):
     filename, upload_path = await _save_upload(image)
     profile = analyze_image(upload_path)
+    _profile_cache[filename] = profile
     return {
         "image_id": filename,
         "aesthetic_profile": profile.to_dict(),
@@ -47,11 +55,15 @@ async def get_concepts(
     if not os.path.exists(upload_path):
         raise HTTPException(status_code=404, detail="image_id not found")
 
-    profile = analyze_image(upload_path)
+    profile = _profile_cache.get(image_id)
+    if profile is None:
+        profile = analyze_image(upload_path)
+        _profile_cache[image_id] = profile
     profile = confirm_character(profile, confirmed_character)
 
     vibe_agent = VibeAgent()
     concepts = vibe_agent.translate(profile, message)
+    _concepts_cache[image_id] = concepts
     concepts_data = [
         {
             "name": c.name,
@@ -79,17 +91,57 @@ async def generate_image(
         if not os.path.exists(upload_path):
             raise HTTPException(status_code=404, detail="image_id not found")
     elif image:
-        _, upload_path = await _save_upload(image)
+        image_id, upload_path = await _save_upload(image)
     else:
         raise HTTPException(status_code=400, detail="Provide image or image_id")
 
     try:
-        result = run_pipeline(
+        profile = _profile_cache.get(image_id)
+        if profile is None:
+            profile = analyze_image(upload_path)
+            _profile_cache[image_id] = profile
+        profile = confirm_character(profile, confirmed_character)
+
+        concepts = _concepts_cache.get(image_id)
+        if concepts is None:
+            vibe_agent = VibeAgent()
+            concepts = vibe_agent.translate(profile, message)
+            _concepts_cache[image_id] = concepts
+
+        selected = concepts[concept_index]
+
+        prompt_agent = PromptAgent()
+        prompt_package = prompt_agent.compose(selected, profile)
+
+        generate_agent = GenerateAgent()
+        result_path = generate_agent.generate(
             image_path=upload_path,
-            user_message=message,
-            concept_index=concept_index,
-            confirmed_character=confirmed_character,
+            prompt=prompt_package.prompt,
+            negative_prompt=prompt_package.negative_prompt,
         )
+
+        concepts_data = [
+            {
+                "name": c.name,
+                "description": c.description,
+                "aesthetic_keywords": c.aesthetic_keywords,
+                "lighting_style": c.lighting_style,
+                "composition_rules": c.composition_rules.to_dict(),
+                "background_complexity": c.background_complexity,
+            }
+            for c in concepts
+        ]
+        result = {
+            "image_path": result_path,
+            "aesthetic_profile": profile.to_dict(),
+            "concepts": concepts_data,
+            "selected_concept": concepts_data[concept_index],
+            "prompt_package": {
+                "prompt": prompt_package.prompt,
+                "negative_prompt": prompt_package.negative_prompt,
+                "layout": prompt_package.layout,
+            },
+        }
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Pipeline error: {str(e)}")
 

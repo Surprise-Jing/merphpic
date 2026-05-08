@@ -11,9 +11,9 @@ export default defineConfig({
   },
   server: {
     proxy: {
-      "/analyze": "http://localhost:8000",
-      "/concepts": "http://localhost:8000",
-      "/generate": "http://localhost:8000",
+      "/analyze": { target: "http://localhost:8000", timeout: 120000 },
+      "/concepts": { target: "http://localhost:8000", timeout: 120000 },
+      "/generate": { target: "http://localhost:8000", timeout: 300000 },
       "/outputs": "http://localhost:8000",
     },
   },
