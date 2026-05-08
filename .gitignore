@@ -7,3 +7,5 @@ outputs/*
 venv/
 .venv/
 .superpowers/
+web/node_modules/
+web/dist/
