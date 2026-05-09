@@ -9,13 +9,13 @@ from tools.llm import call_llm
 _PROMPT_PATH = Path(__file__).parent / "system_prompts" / "prompt.txt"
 
 MANDATORY_NEGATIVES = [
-    "cluttered background",
     "occluded subject",
     "hidden object",
-    "low contrast subject",
-    "multiple focal points",
-    "background dominance",
+    "dark background",
+    "high contrast background",
+    "cluttered background",
     "text covering subject",
+    "low quality",
 ]
 
 
