@@ -1,3 +1,4 @@
+import asyncio
 import os
 import uuid
 from pathlib import Path
@@ -37,7 +38,7 @@ async def analyze_merch(
     image: UploadFile = File(...),
 ):
     filename, upload_path = await _save_upload(image)
-    profile = analyze_image(upload_path)
+    profile = await asyncio.to_thread(analyze_image, upload_path)
     _profile_cache[filename] = profile
     return {
         "image_id": filename,
@@ -57,12 +58,12 @@ async def get_concepts(
 
     profile = _profile_cache.get(image_id)
     if profile is None:
-        profile = analyze_image(upload_path)
+        profile = await asyncio.to_thread(analyze_image, upload_path)
         _profile_cache[image_id] = profile
     profile = confirm_character(profile, confirmed_character)
 
     vibe_agent = VibeAgent()
-    concepts = vibe_agent.translate(profile, message)
+    concepts = await asyncio.to_thread(vibe_agent.translate, profile, message)
     _concepts_cache[image_id] = concepts
     concepts_data = [
         {
@@ -98,26 +99,27 @@ async def generate_image(
     try:
         profile = _profile_cache.get(image_id)
         if profile is None:
-            profile = analyze_image(upload_path)
+            profile = await asyncio.to_thread(analyze_image, upload_path)
             _profile_cache[image_id] = profile
         profile = confirm_character(profile, confirmed_character)
 
         concepts = _concepts_cache.get(image_id)
         if concepts is None:
             vibe_agent = VibeAgent()
-            concepts = vibe_agent.translate(profile, message)
+            concepts = await asyncio.to_thread(vibe_agent.translate, profile, message)
             _concepts_cache[image_id] = concepts
 
         selected = concepts[concept_index]
 
         prompt_agent = PromptAgent()
-        prompt_package = prompt_agent.compose(selected, profile)
+        prompt_package = await asyncio.to_thread(prompt_agent.compose, selected, profile)
 
         generate_agent = GenerateAgent()
-        result_path = generate_agent.generate(
-            image_path=upload_path,
-            prompt=prompt_package.prompt,
-            negative_prompt=prompt_package.negative_prompt,
+        result_path = await asyncio.to_thread(
+            generate_agent.generate,
+            upload_path,
+            prompt_package.prompt,
+            prompt_package.negative_prompt,
         )
 
         concepts_data = [
