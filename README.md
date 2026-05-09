@@ -40,18 +40,19 @@ merchpic 让你随手拍的谷子变成能在社交网络发布的营业图。�
 
 <table>
   <tr>
-    <td align="center" width="50%">
+    <td align="center">
       <img src="./pics/demo/generate.png" alt="风格选择与生成" />
       <br />
       <sub><strong>风格选择 · 3 种方案一键生成</strong></sub>
     </td>
-    <td align="center" width="50%">
+    <td align="center">
       <img src="./pics/demo/result.png" alt="生成结果对比" />
       <br />
       <sub><strong>结果对比 · 原图 vs 营业图</strong></sub>
     </td>
   </tr>
 </table>
+
 
 ## 多 Agent 架构
 
