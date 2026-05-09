@@ -1,6 +1,7 @@
-# merchpic
+# merchPic
 
 <div align="center">
+  <img src="./pics/icon.png" width="180" alt="merchpic logo" />
 
   <p><strong>谷子照片 → 多智能体协作 → 营业图成片</strong></p>
   <p>一个基于多 Agent 协作的 AI 谷子（二次元周边）营业图生成系统。</p>
@@ -15,13 +16,14 @@
 
   <p>
     <a href="#快速开始">快速开始</a> ·
+    <a href="#界面预览">界面预览</a> ·
     <a href="#多-agent-架构">多 Agent 架构</a> ·
     <a href="#技术栈">技术栈</a> ·
     <a href="#路线图">路线图</a>
   </p>
 </div>
 
-merchpic 让用户只需上传一张谷子照片，系统自动完成 **视觉分析 → 角色识别 → 风格策划 → Prompt 工程 → 图像生成** 的完整链路，输出一张适合社交平台发布的营业图。
+merchpic 让你随手拍的谷子变成能在社交网络发布的营业图。用户只需上传一张谷子照片，系统自动完成 **视觉分析 → 角色识别 → 风格策划 → Prompt 工程 → 图像生成** 的完整链路，输出一张适合社交平台发布的营业图。
 
 > [!NOTE]
 > 当前为 **v0 迭代开发版本**，核心链路已跑通，正在持续优化中。
@@ -33,6 +35,23 @@ merchpic 让用户只需上传一张谷子照片，系统自动完成 **视觉�
 - 用户可确认 / 修正 AI 识别的角色，避免识别错误影响最终效果
 - 3 种风格方案供用户选择，每种都遵循"商品优先、背景辅助"的产品摄影原则
 - React 前端 Step Wizard 交互，全中文界面
+
+## 界面预览
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./pics/demo/generate.png" alt="风格选择与生成" />
+      <br />
+      <sub><strong>风格选择 · 3 种方案一键生成</strong></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="./pics/demo/result.png" alt="生成结果对比" />
+      <br />
+      <sub><strong>结果对比 · 原图 vs 营业图</strong></sub>
+    </td>
+  </tr>
+</table>
 
 ## 多 Agent 架构
 

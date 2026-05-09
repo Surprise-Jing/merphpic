@@ -9,3 +9,5 @@ venv/
 .superpowers/
 web/node_modules/
 web/dist/
+docs/
+pics/sample/
