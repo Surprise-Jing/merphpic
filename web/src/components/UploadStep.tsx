@@ -30,9 +30,9 @@ export function UploadStep({ loading, onUpload }: Props) {
   }
 
   return (
-    <div className="flex-1 flex flex-col items-center justify-center p-5">
+    <div className="flex-1 flex flex-col items-center justify-center px-8 py-6">
       <div
-        className={`glass-card p-10 text-center max-w-sm w-full cursor-pointer transition-all ${
+        className={`glass-card p-12 text-center max-w-xl w-full cursor-pointer transition-all ${
           dragOver ? "border-primary/50 scale-[1.02]" : ""
         }`}
         onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
@@ -55,18 +55,18 @@ export function UploadStep({ loading, onUpload }: Props) {
           <img
             src={preview}
             alt="预览"
-            className="w-24 h-24 object-cover rounded-lg mx-auto mb-3"
+            className="w-40 h-40 object-cover rounded-xl mx-auto mb-4"
           />
         ) : (
-          <div className="w-14 h-14 bg-gradient-to-br from-purple-100 to-pink-100 rounded-xl mx-auto mb-3 flex items-center justify-center text-2xl">
+          <div className="w-16 h-16 bg-gradient-to-br from-purple-100 to-pink-100 rounded-xl mx-auto mb-4 flex items-center justify-center text-3xl">
             📷
           </div>
         )}
 
-        <p className="font-medium text-sm">
+        <p className="font-medium">
           {file ? file.name : "拖拽谷子照片到这里"}
         </p>
-        <p className="text-xs text-gray-400 mt-1">
+        <p className="text-sm text-gray-400 mt-1">
           {file ? "点击更换文件" : "或点击选择文件 · 支持 JPG / PNG"}
         </p>
 
@@ -75,9 +75,9 @@ export function UploadStep({ loading, onUpload }: Props) {
         )}
       </div>
 
-      <div className="mt-4 max-w-sm w-full space-y-3">
+      <div className="mt-5 max-w-xl w-full space-y-4">
         <div>
-          <label className="text-xs text-gray-500 block mb-1">
+          <label className="text-sm text-gray-500 block mb-1">
             描述你想要的风格（可选）
           </label>
           <input
@@ -85,7 +85,7 @@ export function UploadStep({ loading, onUpload }: Props) {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="帅气一点、可爱风、暗黑系..."
-            className="w-full glass-card px-3 py-2 text-sm outline-none placeholder:text-gray-400"
+            className="w-full glass-card px-4 py-3 text-sm outline-none placeholder:text-gray-400"
           />
         </div>
 

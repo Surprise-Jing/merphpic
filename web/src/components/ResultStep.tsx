@@ -18,26 +18,26 @@ export function ResultStep({ result, originalImageUrl, onChangeConcept, onReset 
   }
 
   return (
-    <div className="flex-1 flex flex-col items-center justify-center p-5">
-      <div className="flex gap-6 items-center mb-6">
+    <div className="flex-1 flex flex-col items-center justify-center px-8 py-6">
+      <div className="flex gap-8 items-center mb-8">
         <div className="text-center">
           <img
             src={originalImageUrl}
             alt="原图"
-            className="w-32 h-32 object-cover rounded-xl shadow-sm"
+            className="w-56 h-56 object-cover rounded-xl shadow-sm"
           />
-          <p className="text-xs text-gray-400 mt-2">上传的照片</p>
+          <p className="text-sm text-gray-400 mt-3">上传的照片</p>
         </div>
 
-        <span className="text-2xl text-primary/60">→</span>
+        <span className="text-3xl text-primary/60">→</span>
 
         <div className="text-center">
           <img
             src={generatedUrl}
             alt="生成结果"
-            className="w-32 h-32 object-cover rounded-xl shadow-md ring-2 ring-primary/20"
+            className="w-56 h-56 object-cover rounded-xl shadow-md ring-2 ring-primary/20"
           />
-          <p className="text-xs text-primary font-medium mt-2">生成结果</p>
+          <p className="text-sm text-primary font-medium mt-3">生成结果</p>
         </div>
       </div>
 

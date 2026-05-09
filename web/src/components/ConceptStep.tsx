@@ -31,30 +31,30 @@ export function ConceptStep({ concepts, loading, onGenerate }: Props) {
   const [selected, setSelected] = useState(0);
 
   return (
-    <div className="flex-1 flex flex-col items-center justify-center p-5">
-      <div className="text-center mb-4">
-        <h2 className="text-lg font-semibold">选择风格方案</h2>
-        <p className="text-xs text-gray-400 mt-1">
+    <div className="flex-1 flex flex-col items-center justify-center px-8 py-6">
+      <div className="text-center mb-6">
+        <h2 className="text-xl font-semibold">选择风格方案</h2>
+        <p className="text-sm text-gray-400 mt-1">
           为你生成了 3 个方案，点击选择
         </p>
       </div>
 
-      <div className="flex gap-3 max-w-lg w-full mb-4">
+      <div className="flex gap-4 max-w-3xl w-full mb-6">
         {concepts.map((c, i) => (
           <button
             key={i}
-            className={`flex-1 rounded-xl p-4 text-center transition-all ${
+            className={`flex-1 rounded-xl p-6 text-center transition-all ${
               selected === i
                 ? "bg-primary/10 border-2 border-primary/30"
                 : "bg-white/60 border border-gray-200 hover:border-primary/20"
             }`}
             onClick={() => setSelected(i)}
           >
-            <div className="text-2xl mb-2">
+            <div className="text-3xl mb-3">
               {pickEmoji(c.aesthetic_keywords)}
             </div>
-            <div className="font-semibold text-sm mb-1">{c.name}</div>
-            <div className="text-xs text-gray-500 leading-relaxed">
+            <div className="font-semibold mb-1">{c.name}</div>
+            <div className="text-sm text-gray-500 leading-relaxed">
               {c.description}
             </div>
             <div className="mt-2 inline-block text-[10px] px-2 py-0.5 rounded bg-primary/5 text-primary/70">
